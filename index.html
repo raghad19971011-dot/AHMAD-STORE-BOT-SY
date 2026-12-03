@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<title>AHMAD STORE | متجر الألعاب الرقمية</title>
+<style>
+:root{--bg:#0b0b12;--panel:#171724;--line:#302744;--purple:#9955ed;--text:#fff;--muted:#bdb5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.6}
+header{background:#151522;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:bold;color:#c49aff}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;background:var(--purple);color:white}
+button:hover{filter:brightness(1.12)}
+select,input{padding:11px;border-radius:8px;border:1px solid #38334b;background:#171724;color:white;max-width:100%}
+.hero{text-align:center;padding:58px 16px;background:linear-gradient(130deg,#21123b,#111125,#30134a)}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
+.hero p{color:#e0d7ed;margin:0 0 20px}
+.container{max-width:1150px;margin:auto;padding:26px 18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tools input{flex:1;min-width:180px}
+h2{color:#c49aff;margin-top:0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.card{text-align:center}
+.game-icon{font-size:43px}
+.card h3{margin:8px 0}
+.price{color:#d1aaff;font-size:19px;font-weight:bold;margin:12px 0}
+.card button{width:100%}
+section{margin-bottom:32px}
+.form{display:grid;gap:11px;max-width:480px}
+.form input,.form select{width:100%}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+footer{text-align:center;padding:24px;color:#aaa;background:#151522}
+.notice{background:#241c35;border:1px solid #574079;padding:12px;border-radius:9px;color:#e8dcf7}
+#cartItems p{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}
+@media(max-width:560px){header{position:static}.hero{padding:42px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AHMAD STORE 🎮</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <select id="currency" aria-label="العملة" onchange="renderProducts();renderCart()">
+      <option value="USD">USD — $</option>
+      <option value="SYP">SYP — ل.س</option>
+      <option value="TRY">TRY — ₺</option>
+      <option value="EUR">EUR — €</option>
+    </select>
+    <button onclick="toggleSection('account')">دخول / حساب</button>
+    <button onclick="toggleSection('cart');renderCart()">🛒 السلة (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>مرحباً بك في AHMAD STORE</h1>
+  <p>متجرك للألعاب والبطاقات الرقمية</p>
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
+</div>
+
+<main class="container">
+  <section id="shop">
+    <h2>🛍️ أقسام المتجر</h2>
+    <p class="muted">اختر القسم للدخول إلى منتجاته بشكل مستقل.</p>
+    <div class="products">
+      <article class="card"><div class="game-icon">🎮</div><h3>شحن الألعاب</h3><p class="muted">PUBG، Free Fire، Roblox، Call of Duty</p><button onclick="openCategory('games')">دخول القسم</button></article>
+      <article class="card"><div class="game-icon">📱</div><h3>شحن التطبيقات</h3><p class="muted">TikTok، Bigo Live، Soul Star وغيرها</p><button onclick="openCategory('apps')">دخول القسم</button></article>
+      <article class="card"><div class="game-icon">🎁</div><h3>البطاقات الرقمية</h3><p class="muted">Google Play، Apple، Steam وغيرها</p><button onclick="openCategory('cards')">دخول القسم</button></article>
+      <article class="card"><div class="game-icon">⭐</div><h3>الاشتراكات الرقمية</h3><p class="muted">اشتراكات وخدمات رقمية</p><button onclick="openCategory('subscriptions')">دخول القسم</button></article>
+      <article class="card"><div class="game-icon">🌐</div><h3>الخدمات الرقمية</h3><p class="muted">رصيد وخدمات إلكترونية</p><button onclick="openCategory('services')">دخول القسم</button></article>
+      <article class="card"><div class="game-icon">🎟️</div><h3>الهدايا والقسائم</h3><p class="muted">أكواد وقسائم شراء</p><button onclick="openCategory('vouchers')">دخول القسم</button></article>
+    </div>
+  </section>
+  <section id="categoryView" class="hidden">
+    <button onclick="backToCategories()" style="margin-bottom:14px">← العودة إلى الأقسام</button>
+    <h2 id="categoryTitle">منتجات القسم</h2>
+    <div class="tools"><input id="search" placeholder="ابحث داخل هذا القسم..." oninput="renderProducts()"></div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section id="specialOrder" class="panel">
+    <h2>📦 طلب شحن خاص</h2>
+    <p class="muted">املأ البيانات المطلوبة، ثم جهّز رسالة الطلب. يلزم إعداد رقم واتساب المتجر في الكود قبل الإرسال.</p>
+    <div class="form">
+      <input id="player" placeholder="معرّف اللاعب ID">
+      <input id="game" placeholder="اسم اللعبة">
+      <input id="package" placeholder="الباقة المطلوبة">
+      <input id="contact" placeholder="وسيلة التواصل">
+      <button onclick="prepareSpecialOrder()">تجهيز الطلب</button>
+      <p id="specialMessage" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="account" class="panel hidden">
+    <h2>👤 حساب العميل (واجهة تجريبية)</h2>
+    <p class="notice">هذه نسخة واجهة فقط. لا تستخدم كلمة مرور حقيقية هنا؛ يلزم ربط خدمة مصادقة آمنة قبل إطلاق المتجر.</p>
+    <div class="form">
+      <input id="email" type="email" placeholder="البريد الإلكتروني">
+      <input id="password" type="password" placeholder="كلمة مرور تجريبية">
+      <button onclick="demoAccount()">متابعة تجريبية</button>
+      <button onclick="demoLogout()">إنهاء الجلسة التجريبية</button>
+      <p id="accountMessage" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="cart" class="panel hidden">
+    <h2>🛒 سلة المشتريات</h2>
+    <div id="cartItems" class="muted">السلة فارغة</div>
+    <h3 id="total">الإجمالي: —</h3>
+    <button onclick="prepareCheckout()">تجهيز الطلب</button>
+    <p id="checkoutMessage" class="muted"></p>
+  </section>
+</main>
+
+<footer>AHMAD STORE © 2026 — جميع الحقوق محفوظة</footer>
+
+<script>
+// أسعار تجريبية فقط. غيّرها إلى أسعارك الفعلية قبل النشر.
+const products = [
+ {id:1,name:"PUBG Mobile UC",category:"games",icon:"🎯",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:2,name:"Free Fire Diamonds",category:"games",icon:"🔥",prices:{USD:3,SYP:39000,TRY:110,EUR:2.8}},
+ {id:3,name:"Roblox",category:"games",icon:"🧱",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:4,name:"Call of Duty Mobile",category:"games",icon:"🪖",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:5,name:"TikTok Coins",category:"apps",icon:"🎵",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:6,name:"Bigo Live",category:"apps",icon:"📹",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:7,name:"Soul Star",category:"apps",icon:"💫",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:8,name:"Tango",category:"apps",icon:"💬",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:9,name:"MICO",category:"apps",icon:"🌟",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:10,name:"Google Play",category:"cards",icon:"🎁",prices:{USD:10,SYP:130000,TRY:360,EUR:9.2}},
+ {id:11,name:"Apple Gift Card",category:"cards",icon:"🍎",prices:{USD:10,SYP:130000,TRY:360,EUR:9.2}},
+ {id:12,name:"Steam Wallet",category:"cards",icon:"💻",prices:{USD:20,SYP:260000,TRY:720,EUR:18.4}},
+ {id:13,name:"PlayStation Gift Card",category:"cards",icon:"🎮",prices:{USD:20,SYP:260000,TRY:720,EUR:18.4}},
+ {id:14,name:"Netflix",category:"subscriptions",icon:"🎬",prices:{USD:10,SYP:130000,TRY:360,EUR:9.2}},
+ {id:15,name:"Spotify Premium",category:"subscriptions",icon:"🎧",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:16,name:"YouTube Premium",category:"subscriptions",icon:"▶️",prices:{USD:8,SYP:104000,TRY:288,EUR:7.4}},
+ {id:17,name:"رصيد هاتف",category:"services",icon:"📲",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:18,name:"خدمات إنترنت",category:"services",icon:"🌐",prices:{USD:5,SYP:65000,TRY:180,EUR:4.6}},
+ {id:19,name:"قسيمة رقمية",category:"vouchers",icon:"🎟️",prices:{USD:10,SYP:130000,TRY:360,EUR:9.2}},
+ {id:20,name:"بطاقة هدية رقمية",category:"vouchers",icon:"🎀",prices:{USD:10,SYP:130000,TRY:360,EUR:9.2}}
+];
+const symbols={USD:"$",SYP:" ل.س",TRY:" ₺",EUR:" €"};
+let cart=JSON.parse(localStorage.getItem("ahmadStoreCart")||"[]");
+let lastSpecialOrder="";
+
+function currentCurrency(){return document.getElementById("currency").value}
+function money(amount){return Number(amount).toLocaleString("en-US")+symbols[currentCurrency()]}
+let activeCategory="games";
+const categoryNames={games:"🎮 شحن الألعاب",apps:"📱 شحن التطبيقات",cards:"🎁 البطاقات الرقمية",subscriptions:"⭐ الاشتراكات الرقمية",services:"🌐 الخدمات الرقمية",vouchers:"🎟️ الهدايا والقسائم"};
+function openCategory(category){
+ activeCategory=category;
+ document.getElementById("shop").classList.add("hidden");
+ document.getElementById("categoryView").classList.remove("hidden");
+ document.getElementById("categoryTitle").textContent=categoryNames[category]||"منتجات القسم";
+ document.getElementById("search").value="";
+ renderProducts();
+ document.getElementById("categoryView").scrollIntoView({behavior:"smooth"});
+}
+function backToCategories(){
+ document.getElementById("categoryView").classList.add("hidden");
+ document.getElementById("shop").classList.remove("hidden");
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=products.filter(p=>p.category===activeCategory&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map(p=>`
+  <article class="card"><div class="game-icon">${p.icon}</div><h3>${p.name}</h3>
+  <div class="price">${money(p.prices[currentCurrency()])}</div>
+  <button onclick="addToCart(${p.id})">أضف إلى السلة</button></article>`).join("")||"<p>لا توجد منتجات مضافة في هذا القسم حالياً.</p>";
+}
+function saveCart(){localStorage.setItem("ahmadStoreCart",JSON.stringify(cart));document.getElementById("cartCount").textContent=cart.length}
+function addToCart(id){const p=products.find(x=>x.id===id);if(p){cart.push(id);saveCart();alert("أُضيف المنتج إلى السلة")}}
+function renderCart(){
+ const box=document.getElementById("cartItems");let total=0;
+ if(!cart.length){box.textContent="السلة فارغة";document.getElementById("total").textContent="الإجمالي: "+money(0);return}
+ box.innerHTML=cart.map((id,i)=>{const p=products.find(x=>x.id===id);if(!p)return "";total+=p.prices[currentCurrency()];return `<p><span>${p.name} — ${money(p.prices[currentCurrency()])}</span><button onclick="removeFromCart(${i})">حذف</button></p>`}).join("");
+ document.getElementById("total").textContent="الإجمالي: "+money(total);
+}
+function removeFromCart(i){cart.splice(i,1);saveCart();renderCart()}
+function toggleSection(id){document.getElementById(id).classList.toggle("hidden")}
+function demoAccount(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!email.includes("@")||password.length<6){document.getElementById("accountMessage").textContent="أدخل بريداً صحيحاً وكلمة مرور تجريبية من 6 أحرف على الأقل.";return}
+ document.getElementById("accountMessage").textContent="تم التحقق من المدخلات للعرض التجريبي فقط. تسجيل الحساب الحقيقي غير مفعّل.";
+}
+function demoLogout(){document.getElementById("accountMessage").textContent="انتهت الجلسة التجريبية."}
+function prepareSpecialOrder(){
+ const game=document.getElementById("game").value.trim(),player=document.getElementById("player").value.trim(),pack=document.getElementById("package").value.trim(),contact=document.getElementById("contact").value.trim();
+ if(!game||!player||!pack||!contact){document.getElementById("specialMessage").textContent="يرجى تعبئة جميع الحقول.";return}
+ lastSpecialOrder=`طلب شحن خاص\nاللعبة: ${game}\nمعرّف اللاعب: ${player}\nالباقة: ${pack}\nالتواصل: ${contact}`;
+ document.getElementById("specialMessage").textContent="تم تجهيز بيانات الطلب. لم يتم إرسالها بعد؛ أضف رقم واتساب المتجر لتمكين الإرسال.";
+}
+function prepareCheckout(){
+ if(!cart.length){document.getElementById("checkoutMessage").textContent="السلة فارغة.";return}
+ document.getElementById("checkoutMessage").textContent="تم تجهيز السلة للطلب. الدفع الإلكتروني وإرسال الطلب يحتاجان إعداد خادم آمن ووسيلة دفع.";
+}
+saveCart();renderCart();
+</script>
+</body>
+</html>
